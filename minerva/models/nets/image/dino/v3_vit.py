@@ -267,8 +267,8 @@ class DinoVisionTransformer(nn.Module):
         nn.init.zeros_(self.mask_token)
         named_apply(init_weights_vit, self)
         if self.start_from is not None:
-            ckpt = torch.load(self.start_from, weights_only=True)
-            self.load_state_dict(ckpt)
+            ckpt = torch.load(self.start_from, map_location="cpu", weights_only=True)
+            self.load_state_dict(ckpt, assign=True)
 
     def prepare_tokens_with_masks(
         self, x: Tensor, masks: Optional[Tensor] = None
